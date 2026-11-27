@@ -131,7 +131,7 @@
       <img src="assets/badge-founding-flock.png" width="144" height="144" alt="The Founding Flock badge — a chick in a nest, stamped CG, Founding Flock" class="founding-flock-block-badge" loading="lazy">
     </div>
     <div>
-      <p>The first <strong>100 people</strong> to register become the <strong>Founding Flock</strong> — a badge that appears next to your name on the <a href="leaderboard.html">Leaderboard</a> and <a href="hall-of-fame.html">Hall of Fame</a> the moment you sign up, and stays there for good, whether or not you ever finish a challenge. Go on to complete the full Brisbane Air 50 as one of the Founding Flock and there's a second thank-you waiting for you too: a free Air 50 pin badge — the same keepsake pin other finishers will otherwise be able to add to their coin order — yours is on us. It stacks with the finisher's coin (see <a href="finisher-rewards.html">Finisher Rewards</a>) if you're also one of the first fifty to finish, so it's entirely possible to earn both.</p>
+      <p>The first <strong>100 people</strong> to register become the <strong>Founding Flock</strong> — a badge that appears next to your name on the <a href="leaderboard.html">Leaderboard</a> and <a href="hall-of-fame.html">Hall of Fame</a> the moment you sign up, whether or not you ever finish a challenge. If you're under 18, your place is held for 7 days while your parent or guardian confirms consent — it's only secured once they do. Go on to complete the full Brisbane Air 50 as one of the Founding Flock and there's a second thank-you waiting for you too: a free Air 50 pin badge — the same keepsake pin other finishers will otherwise be able to add to their coin order — yours is on us. It stacks with the finisher's coin (see <a href="finisher-rewards.html">Finisher Rewards</a>) if you're also one of the first fifty to finish, so it's entirely possible to earn both.</p>
       <p class="hint">Registration only opens once the challenge itself launches — there's no way to register early to improve your odds. From that moment, it's first in, first served.</p>
     </div>
   </div>
@@ -139,9 +139,10 @@
     <h3><span class="rule-tag">Please Read</span><br>Your Privacy</h3>
     <div>
       <p>The Air 50 happens outdoors, around real wildlife — so we ask for a few details up front, mostly so the challenge stays safe and fair, and so we're able to permanently ban anyone who causes abuse or harm to another participant or to wildlife. That's really it.</p>
+      <p>George Logan trading as Curiosity by Georgie collects your personal information when you register and take part in the Brisbane Air 50.</p>
       <p><strong>What we collect:</strong> your display name, avatar, full name, date of birth, email address and, if you choose to give it, a contact phone number — used only to reach you urgently or if you don't respond to email. If you're under 18, we also collect your parent or guardian's name and email address. We also collect the sightings and photos you submit, including the location recorded in each photo, which we keep private, use only to check the challenge area, and delete once the sighting's been reviewed.</p>
       <p><strong>What's public:</strong> only your display name, avatar, species tally, most recent sighting date, any Founding Flock badge and your Hall of Fame induction date — plus any photo you've agreed to have featured. Everything else stays private.</p>
-      <p><strong>Who we share it with:</strong> your information is stored with Supabase, on servers in Australia. We also use Resend to send emails and Anthropic to check sighting photos — both based in the United States, so some information is sent overseas. We don't sell your information or use it for advertising.</p>
+      <p><strong>Who we share it with:</strong> your information is stored with Supabase, on servers in Australia. We also use Resend to send emails, Anthropic to check sighting photos, and Australia Post and other delivery services to post out rewards — some of this is sent overseas. We don't sell your information or use it for advertising.</p>
       <p class="hint">Want the full detail, including how to access, correct or complain about how we handle your information? Read our <a href="terms.html">Terms &amp; Challenge Rules</a> and <a href="privacy.html">Privacy Policy</a> any time — there's no need to before you dive in, and no catch either.</p>
     </div>
   </div>
@@ -159,7 +160,7 @@
       <div class="field">
         <label for="display-name">Display name (or nickname)</label>
         <input type="text" id="display-name" name="displayName" placeholder="e.g. Ava T." required>
-        <p class="hint">This is what appears on the Leaderboard and Hall of Fame, what you'll type each time you log a sighting, and — if you're one of the first fifty finishers — what gets engraved on your coin, so pick something you'll remember and stick with it. It must be unique; if it's taken, try adding an initial or suburb.</p>
+        <p class="hint">This is what appears on the Leaderboard and Hall of Fame, what you'll type each time you log a sighting, and — if you're one of the first fifty finishers — what gets engraved on your coin, so pick something you'll remember and stick with it. It must be unique; if it's taken, try adding a number or initial.</p>
       </div>
 
       <div class="field">
@@ -174,8 +175,9 @@
       </div>
 
       <div class="field">
-        <label for="phone">Phone number</label>
-        <input type="tel" id="phone" name="phone" placeholder="04xx xxx xxx" required>
+        <label for="phone">Phone number (optional)</label>
+        <input type="tel" id="phone" name="phone" placeholder="04xx xxx xxx">
+        <p class="hint">Only used to reach you urgently, or if you don't respond to email.</p>
       </div>
       <div class="field">
         <label for="email">Email address</label>

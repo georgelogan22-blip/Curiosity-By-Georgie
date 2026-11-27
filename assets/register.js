@@ -102,7 +102,7 @@ document.addEventListener("DOMContentLoaded", function () {
       displayName: (data.get("displayName") || "").toString().trim(),
       fullName: (data.get("fullName") || "").toString().trim(),
       dob: dobStr,
-      phone: (data.get("phone") || "").toString().trim(),
+      phone: (data.get("phone") || "").toString().trim() || null,
       email: (data.get("email") || "").toString().trim(),
       parentName: minor ? parentName : null,
       parentEmail: minor ? parentEmail : null,

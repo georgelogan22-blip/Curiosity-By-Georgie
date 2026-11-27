@@ -1,0 +1,27 @@
+-- Curiosity by Georgie — Brisbane Air 50: make phone number optional at
+-- registration (v1.0)
+--
+-- Found 2026-11-25, via Ashlee's legal review: register.html's own
+-- privacy section already described the phone number as something you
+-- "choose to give" — but the actual registration form marked it
+-- required, and the participants table itself has a
+-- `phone text not null check (char_length(trim(phone)) > 0)` constraint
+-- from schema.sql's original table definition, so a blank phone would
+-- have been rejected at the database level even once the form stopped
+-- requiring it.
+--
+-- This follows the exact same pattern registration-migration.sql
+-- (2026-11-06) already used for the address columns: drop NOT NULL,
+-- leave the non-empty-string check constraint in place (a NULL always
+-- satisfies a check constraint in Postgres, so a blank string still
+-- can't sneak through).
+--
+-- register.js now sends null instead of an empty string when the field
+-- is left blank, and register.html's phone field no longer has the
+-- `required` attribute (and is now labelled "optional").
+--
+-- How to use: Supabase dashboard → SQL Editor → New query → paste this
+-- whole file → Run. Safe to re-run — DROP NOT NULL is a no-op if
+-- already nullable.
+
+alter table public.participants alter column phone drop not null;
