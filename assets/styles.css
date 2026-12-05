@@ -2248,17 +2248,12 @@ tr:last-child td { border-bottom: none; }
 }
 .lb-row.expanded .lb-chevron { transform: rotate(180deg); }
 
-/* Registration number — a small muted "bib number" next to the name,
-   searchable from the box above (see supabase/
-   leaderboard-registration-number-migration.sql for why this is public
-   now). Kept visually quiet (ink-soft, no background) so it doesn't
-   compete with the Founding Flock chip's gold. */
-.lb-reg-chip {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--ink-soft);
-  flex: none;
-}
+/* Registration number used to be a small muted chip right after the
+   name — moved into its own column (George's ask, 2026-12-05), since
+   its old position shifted with name length and couldn't line up under
+   a "Registration #" header. Searchable from the box above (see
+   supabase/leaderboard-registration-number-migration.sql for why it's
+   public). */
 
 .lb-row-details {
   display: none;
@@ -2278,13 +2273,20 @@ tr:last-child td { border-bottom: none; }
   font-weight: 600;
 }
 
-/* Above 640px, lay the whole row out on one line like the old table did
+/* Above 900px, lay the whole row out on one line like the old table did
    — details always visible (the tap-to-expand toggle has nothing left
    to do, so its chevron is hidden), header row reinstated. The header's
    two groups (.lb-head-left / .lb-head-right) mirror each row's own
    button+details split exactly — same widths, same gap-then-no-gap
-   structure — so the column labels line up with their values below. */
-@media (min-width: 641px) {
+   structure — so the column labels line up with their values below.
+   Raised from 641px to 900px (George's Registration # column, 2026-12-05):
+   with 4 fixed-width columns (Reg #, Air Points, Species, Last sighting)
+   now on the right, the one-line layout needs ~880-900px of room before a
+   long name + Founding Flock badge collides with the numbers. Below
+   900px the mobile accordion (tap row to expand) takes over instead —
+   confirmed via testing at 700/760/800/850px (all overlapped) and
+   900/960px (both clean). */
+@media (min-width: 900px) {
   .lb-head {
     display: flex;
     align-items: center;
@@ -2298,15 +2300,20 @@ tr:last-child td { border-bottom: none; }
     border-bottom: 1px solid var(--line);
   }
   /* Gap between rank badge and name tightened from 72 to 52px (George's
-     call, 2026-12-05) to give the Air Points column room to show its
-     "/219" denominator without crowding the Founding Flock badge/reg
-     chip that sit right after the name. */
+     call, 2026-12-05) to give the Air Points and Registration # columns
+     room without crowding the Founding Flock badge that sits right
+     after the name. */
   .lb-head-left { display: flex; align-items: center; gap: 52px; flex: 1 1 auto; min-width: 0; }
   .lb-head-rank { width: 26px; white-space: nowrap; }
   .lb-head-right { display: flex; align-items: center; gap: 24px; flex: none; }
   .lb-head-cell { width: 108px; white-space: nowrap; }
   .lb-head-cell:last-child { width: 130px; }
   .lb-head-cell.num { text-align: right; }
+  /* Registration # used to be a small chip next to the name, but that
+     shifted position with name length, so it's its own column now
+     (George's ask, 2026-12-05) — a true header lining up above the
+     numbers, like Air Points/Species already do. */
+  .lb-head-cell-reg { width: 128px; }
   /* Air Points header shows "Air Points /219" — 219 is the sum of every
      official species' point value at full completion (15 Abundant x1 +
      10 Common x2 + 7 Uncommon x3 + 6 Rare x5 + 6 Special x8 + 5 Super
@@ -2337,6 +2344,7 @@ tr:last-child td { border-bottom: none; }
   }
   .lb-cell { flex-direction: column; align-items: flex-start; gap: 0; width: 108px; white-space: nowrap; }
   .lb-cell:last-child { width: 130px; }
+  .lb-cell-reg { width: 128px; }
   .lb-cell-points { width: 142px; }
   .lb-cell.num { align-items: flex-end; text-align: right; }
   .lb-detail-label { display: none; }
