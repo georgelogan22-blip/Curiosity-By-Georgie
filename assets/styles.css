@@ -2278,6 +2278,21 @@ tr:last-child td { border-bottom: none; }
   font-weight: 600;
 }
 
+/* "/219" after each Air Points value — 219 is the sum of every official
+   species' point value at full completion (15 Abundant x1 + 10 Common x2
+   + 7 Uncommon x3 + 6 Rare x5 + 6 Special x8 + 5 Super Special x13 + 1
+   Legendary x20 = 219), so a glance at e.g. "96/219" shows how close that
+   participant is to the max score a Hall of Fame finish represents.
+   George's ask, 2026-12-05. If species-data.js's SPECIES_LIST or
+   SPECIES_TIERS point values ever change, recompute and update this
+   figure in leaderboard.html too (hardcoded there, same reason
+   species-data.js is itself a manually-kept mirror of
+   points-migration.sql). */
+.lb-points-total {
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
 /* Above 640px, lay the whole row out on one line like the old table did
    — details always visible (the tap-to-expand toggle has nothing left
    to do, so its chevron is hidden), header row reinstated. The header's
