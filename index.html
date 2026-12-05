@@ -180,7 +180,8 @@
   <h2>City-wide so far</h2>
   <div class="stat-strip">
     <div class="stat-tile"><span class="live-dot" hidden aria-hidden="true"></span><span class="num" id="stat-participants">34</span><span class="label">Participants</span></div>
-    <div class="stat-tile"><span class="live-dot" hidden aria-hidden="true"></span><span class="num" id="stat-species">118</span><span class="label">Species logged city-wide</span></div>
+    <div class="stat-tile"><span class="live-dot" hidden aria-hidden="true"></span><span class="num" id="stat-species">118</span><span class="label">Air 50 Species Discovered City-wide</span></div>
+    <div class="stat-tile"><span class="live-dot" hidden aria-hidden="true"></span><span class="num" id="stat-sightings">342</span><span class="label">Total Sightings Logged City-wide</span></div>
     <div class="stat-tile"><span class="live-dot" hidden aria-hidden="true"></span><span class="num" id="stat-hall-of-famers">3</span><span class="label">Hall of Famers</span></div>
   </div>
   <p class="sample-note" id="citywide-note"><span class="dot"></span>Example data — placeholder until sightings are wired to a shared, live database.</p>
@@ -205,7 +206,7 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="assets/supabase-client.js?v=20261116a"></script>
+<script src="assets/supabase-client.js?v=20261205a"></script>
 <script src="assets/script.js?v=20261031a"></script>
 <script>
   document.addEventListener("DOMContentLoaded", function () {
@@ -219,6 +220,7 @@
         if (!stats) return;
         document.getElementById("stat-participants").textContent = stats.participantCount;
         document.getElementById("stat-species").textContent = stats.speciesCount;
+        document.getElementById("stat-sightings").textContent = stats.sightingCount;
         document.getElementById("stat-hall-of-famers").textContent = stats.hallOfFamerCount;
         var note = document.getElementById("citywide-note");
         if (note) note.hidden = true;

@@ -988,7 +988,8 @@ function fetchCityWideStats() {
       return {
         participantCount: Number(row.participant_count) || 0,
         speciesCount: Number(row.species_count) || 0,
-        hallOfFamerCount: Number(row.hall_of_famer_count) || 0
+        hallOfFamerCount: Number(row.hall_of_famer_count) || 0,
+        sightingCount: Number(row.sighting_count) || 0
       };
     });
 }
