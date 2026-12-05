@@ -2278,21 +2278,6 @@ tr:last-child td { border-bottom: none; }
   font-weight: 600;
 }
 
-/* "/219" after each Air Points value — 219 is the sum of every official
-   species' point value at full completion (15 Abundant x1 + 10 Common x2
-   + 7 Uncommon x3 + 6 Rare x5 + 6 Special x8 + 5 Super Special x13 + 1
-   Legendary x20 = 219), so a glance at e.g. "96/219" shows how close that
-   participant is to the max score a Hall of Fame finish represents.
-   George's ask, 2026-12-05. If species-data.js's SPECIES_LIST or
-   SPECIES_TIERS point values ever change, recompute and update this
-   figure in leaderboard.html too (hardcoded there, same reason
-   species-data.js is itself a manually-kept mirror of
-   points-migration.sql). */
-.lb-points-total {
-  color: var(--ink-soft);
-  font-weight: 400;
-}
-
 /* Above 640px, lay the whole row out on one line like the old table did
    — details always visible (the tap-to-expand toggle has nothing left
    to do, so its chevron is hidden), header row reinstated. The header's
@@ -2312,15 +2297,31 @@ tr:last-child td { border-bottom: none; }
     font-weight: 600;
     border-bottom: 1px solid var(--line);
   }
-  .lb-head-left { display: flex; align-items: center; gap: 72px; flex: 1 1 auto; min-width: 0; }
+  /* Gap between rank badge and name tightened from 72 to 52px (George's
+     call, 2026-12-05) to give the Air Points column room to show its
+     "/219" denominator without crowding the Founding Flock badge/reg
+     chip that sit right after the name. */
+  .lb-head-left { display: flex; align-items: center; gap: 52px; flex: 1 1 auto; min-width: 0; }
   .lb-head-rank { width: 26px; white-space: nowrap; }
   .lb-head-right { display: flex; align-items: center; gap: 24px; flex: none; }
   .lb-head-cell { width: 108px; white-space: nowrap; }
   .lb-head-cell:last-child { width: 130px; }
   .lb-head-cell.num { text-align: right; }
+  /* Air Points header shows "Air Points /219" — 219 is the sum of every
+     official species' point value at full completion (15 Abundant x1 +
+     10 Common x2 + 7 Uncommon x3 + 6 Rare x5 + 6 Special x8 + 5 Super
+     Special x13 + 1 Legendary x20 = 219), so it's a quick read on how
+     close the max score (a Hall of Fame finish) is. George's ask,
+     2026-12-05. Wider than the other header cells to fit that label
+     without wrapping — its matching data cell (.lb-cell-points) carries
+     the same width so the column still lines up. If species-data.js's
+     SPECIES_LIST/SPECIES_TIERS point values ever change, recompute and
+     update this figure here too (hardcoded, same reason species-data.js
+     is itself a manually-kept mirror of points-migration.sql). */
+  .lb-head-cell-points { width: 142px; }
 
   .lb-row { display: flex; align-items: center; }
-  .lb-row-toggle { flex: 1 1 auto; min-width: 0; cursor: default; gap: 72px; }
+  .lb-row-toggle { flex: 1 1 auto; min-width: 0; cursor: default; gap: 52px; }
   .lb-chevron { display: none; }
   /* Desktop lays the whole row on one line with room to spare, so the
      mobile-only wrap behaviour above is switched back off here. */
@@ -2336,6 +2337,7 @@ tr:last-child td { border-bottom: none; }
   }
   .lb-cell { flex-direction: column; align-items: flex-start; gap: 0; width: 108px; white-space: nowrap; }
   .lb-cell:last-child { width: 130px; }
+  .lb-cell-points { width: 142px; }
   .lb-cell.num { align-items: flex-end; text-align: right; }
   .lb-detail-label { display: none; }
 }
