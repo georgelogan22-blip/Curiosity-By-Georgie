@@ -109,26 +109,53 @@ async function sendWelcomeEmail(details: {
 }
 
 function welcomeEmailHtml(displayName: string): string {
+  // Inline-styled (email clients don't reliably respect a <style> block
+  // or external stylesheet) to match the site's own look: Fraunces for
+  // display text, Public Sans for body, the site's ink/paper/accent
+  // colour tokens from assets/styles.css. A simple table layout, not
+  // flexbox/grid, for the same email-client-compatibility reason.
+  const paper = "#f5f4ea";
+  const card = "#ffffff";
+  const ink = "#172621";
+  const inkSoft = "#45564f";
+  const accent = "#1f7a4d";
+  const fontDisplay = "Fraunces, 'Iowan Old Style', Georgia, serif";
+  const fontBody = "'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+  const linkStyle = `color:${accent};font-weight:600;text-decoration:none;`;
+  const h3Style = `font-family:${fontDisplay};color:${accent};font-size:18px;margin:26px 0 8px;`;
+  const pStyle = `font-family:${fontBody};color:${ink};font-size:15px;line-height:1.6;margin:0 0 4px;`;
+
   return (
-    `<p>Hi ${displayName},</p>` +
-    `<p>You're in! Welcome to the Brisbane Air 50 — here's everything you need to get spotting.</p>` +
-    `<h3>Log a sighting</h3>` +
-    `<p>Spot and photograph one of the 50 official species, then head to ` +
-    `<a href="${SITE_URL}/log-sighting.html">Log a Sighting</a>, enter your display name and PIN, ` +
-    `pick the species, and upload your photo. Each sighting is checked before it counts — you'll ` +
-    `see its status on your dashboard.</p>` +
-    `<h3>Track your progress</h3>` +
-    `<p><a href="${SITE_URL}/my-sightings.html">My Sightings</a> is your personal dashboard — every ` +
-    `sighting you've logged, confirmed or still pending, and how many of the 50 you've ticked off.</p>` +
-    `<h3>See how you're doing</h3>` +
-    `<p>The <a href="${SITE_URL}/leaderboard.html">Leaderboard</a> ranks every participant by points ` +
+    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${paper};padding:32px 16px;">` +
+    `<tr><td align="center">` +
+    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:${card};border-radius:8px;">` +
+    `<tr><td style="padding:36px 40px;">` +
+    `<p style="font-family:${fontDisplay};font-size:23px;font-weight:700;color:${ink};margin:0 0 18px;">Hi ${displayName},</p>` +
+    `<p style="${pStyle}margin:0 0 20px;">You're in! Welcome to the Brisbane Air 50 — have a quick read below on how to navigate the ` +
+    `website so you can get spotting!</p>` +
+    `<h3 style="${h3Style}">Log a sighting</h3>` +
+    `<p style="${pStyle}">Spot and photograph one of the 50 official species, then head to ` +
+    `<a href="${SITE_URL}/log-sighting.html" style="${linkStyle}">Log a Sighting</a>, enter your display name and PIN, ` +
+    `pick the species, and upload your photo. Each sighting is checked before it counts. You can see ` +
+    `the status of your sighting on your dashboard.</p>` +
+    `<h3 style="${h3Style}">Track your progress</h3>` +
+    `<p style="${pStyle}"><a href="${SITE_URL}/my-sightings.html" style="${linkStyle}">My Sightings</a> is your personal dashboard. Here you ` +
+    `can see every sighting you've logged, confirmed or still pending, and how many of the 50 you've ` +
+    `ticked off!</p>` +
+    `<h3 style="${h3Style}">See how you're doing against other participants</h3>` +
+    `<p style="${pStyle}">The <a href="${SITE_URL}/leaderboard.html" style="${linkStyle}">Leaderboard</a> ranks every participant by points ` +
     `and species confirmed. Spot all 50 and you'll join the ` +
-    `<a href="${SITE_URL}/hall-of-fame.html">Hall of Fame</a>.</p>` +
-    `<h3>Know the rules</h3>` +
-    `<p>Worth a read before you start: <a href="${SITE_URL}/rules.html">Challenge Rules</a> covers ` +
+    `<a href="${SITE_URL}/hall-of-fame.html" style="${linkStyle}">Hall of Fame</a>!</p>` +
+    `<h3 style="${h3Style}">Know the rules</h3>` +
+    `<p style="${pStyle}">Worth a read before you start: <a href="${SITE_URL}/rules.html" style="${linkStyle}">Challenge Rules</a> covers ` +
     `what counts as a valid sighting, photo requirements, and how scoring works.</p>` +
-    `<p>Good luck out there — can't wait to see what you find.</p>` +
-    `<p>Yours curiously,<br>Georgie<br>Curiosity by Georgie | George Logan | curiositybygeorgie.au</p>`
+    `<p style="${pStyle}margin-top:20px;">Good luck out there, stay safe, and can't wait to hear about your discoveries!</p>` +
+    `<p style="font-family:${fontDisplay};font-style:italic;font-size:16px;color:${ink};margin:20px 0 0;">Yours curiously,<br>Georgie</p>` +
+    `<p style="font-family:${fontBody};font-size:12px;color:${inkSoft};margin:16px 0 0;">Curiosity by Georgie | George Logan | curiositybygeorgie.au</p>` +
+    `</td></tr>` +
+    `</table>` +
+    `</td></tr>` +
+    `</table>`
   );
 }
 
