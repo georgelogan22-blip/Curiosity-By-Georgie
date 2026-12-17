@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script src="assets/launch-lockdown.js?v=20261108a"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Log a Sighting — Curiosity by Georgie</title>
+<title>Log a Sighting | Curiosity by Georgie</title>
 <meta name="description" content="Log a bird sighting for the Brisbane Air 50 challenge.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Public+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&family=Luckiest+Guy&family=Caveat:wght@600&family=Lobster&display=swap">
@@ -122,7 +122,7 @@
 <header class="page-head wrap">
   <span class="eyebrow">Log a Sighting</span>
   <h1>Seen something good?</h1>
-  <p class="lede">Fill in what you saw, when, and roughly where, and attach a clear photo as evidence. Your first sighting of each species is what counts toward your fifty. Every submission sits as <strong class="status-word-pending">pending</strong> until it's checked — automatically in most cases, or by Georgie personally if the automatic check isn't sure — see the <a href="rules.html">rules</a> for how verification works.</p>
+  <p class="lede">Fill in what you saw, when, and roughly where, and attach a clear photo as evidence. Your first sighting of each species is what counts toward your fifty. Every submission sits as <strong class="status-word-pending">pending</strong> until it's checked, automatically in most cases, or by Georgie personally if the automatic check isn't sure. See the <a href="rules.html">rules</a> for how verification works.</p>
 </header>
 
 <section class="wrap">
@@ -131,7 +131,7 @@
       <div class="field">
         <label for="name">Your name or nickname</label>
         <input type="text" id="name" name="name" placeholder="e.g. Ava T." required>
-        <p class="hint">Enter your registered display name exactly. Not registered yet? <a href="register.html">Register here</a> first — it only takes a minute.</p>
+        <p class="hint">Enter your registered display name exactly. Not registered yet? <a href="register.html">Register here</a> first. It only takes a minute.</p>
       </div>
       <div class="field">
         <label for="pin">Your PIN</label>
@@ -145,7 +145,7 @@
           <div class="species-suggestions" id="species-suggestions" hidden></div>
         </div>
         <p class="hint" id="species-tier-hint"></p>
-        <p class="hint">Not on the <a href="checklist.html">reference list</a>? Type it anyway — it still counts, just without an Air Points tier.</p>
+        <p class="hint">Not on the <a href="checklist.html">reference list</a>? Type it anyway. It still counts, just without an Air Points tier.</p>
       </div>
       <div class="field">
         <label for="date">Date seen</label>
@@ -158,7 +158,7 @@
       <div class="field">
         <label for="photo">Photo evidence</label>
         <input type="file" id="photo" name="photo" accept="image/*" required>
-        <p class="hint">A clear, unedited photo of the bird — this is what gets checked (species match + capture date) before the sighting is confirmed.</p>
+        <p class="hint">A clear, unedited photo of the bird. This is what gets checked (species match + capture date) before the sighting is confirmed.</p>
       </div>
       <div class="field">
         <label for="notes">Notes (optional)</label>
@@ -167,7 +167,7 @@
       <div class="field">
         <label style="display:flex; align-items:flex-start; gap:8px; font-weight:400;">
           <input type="checkbox" id="agree" name="agree" required style="width:auto; margin-top:3px;">
-          <span>I confirm I've read and understood the <a href="rules.html">Rules &amp; Regulations</a> — including Rule #1 (Safety First), the Registration &amp; Liability terms, and <a href="register.html#privacy">how my information is stored and shown</a> — and I take part at my own risk.</span>
+          <span>I confirm I've read and understood the <a href="rules.html">Rules &amp; Regulations</a>, including Rule #1 (Safety First), the Registration &amp; Liability terms, and <a href="register.html#privacy">how my information is stored and shown</a>, and I take part at my own risk.</span>
         </label>
       </div>
       <button type="submit" class="btn btn-primary">Log this sighting</button>
@@ -180,14 +180,14 @@
         <h3 style="margin-top:0.3em;">Sick, injured, or dead bird?</h3>
         <p>Don't approach it, and don't log it here. With H5 bird flu confirmed in Queensland wild birds in 2026, a bird that's sick, dead, or behaving strangely (can't fly, disoriented, unusually unafraid of people) needs a professional, not a photo for the challenge. Report it straight away:</p>
         <ul>
-          <li><strong>Emergency Animal Disease Watch Hotline: <a href="tel:1800675888">1800 675 888</a></strong> (24 hours) — for anything that might be bird flu, or any unexplained illness or death.</li>
-          <li><strong>RSPCA Queensland: <a href="tel:1300264625">1300 264 625</a></strong> (7am–7pm) or <strong>Wildcare Australia: <a href="tel:0755272444">07 5527 2444</a></strong> (24 hours) — for general injured-wildlife rescue.</li>
+          <li><strong>Emergency Animal Disease Watch Hotline: <a href="tel:1800675888">1800 675 888</a></strong> (24 hours), for anything that might be bird flu, or any unexplained illness or death.</li>
+          <li><strong>RSPCA Queensland: <a href="tel:1300264625">1300 264 625</a></strong> (7am–7pm) or <strong>Wildcare Australia: <a href="tel:0755272444">07 5527 2444</a></strong> (24 hours), for general injured-wildlife rescue.</li>
         </ul>
-        <p class="hint" style="margin:0;">This doesn't count toward your tally, and that's fine — it's not meant to. See the <a href="rules.html">Rules</a> for more on Safety First.</p>
+        <p class="hint" style="margin:0;">This doesn't count toward your tally, and that's fine. It's not meant to. See the <a href="rules.html">Rules</a> for more on Safety First.</p>
       </div>
 
       <h3>Today's log <span style="color:var(--ink-soft); font-weight:400;">(<span id="session-count">0</span> this session)</span></h3>
-      <p class="log-empty" id="log-empty">No sightings logged yet in this session — the form above is a live demo.</p>
+      <p class="log-empty" id="log-empty">No sightings logged yet in this session. The form above is a live demo.</p>
       <ul class="log-feed" id="log-feed"></ul>
       <p class="sample-note"><span class="dot"></span>This is your own feed for this visit. Sightings saved to the shared log also feed the real Leaderboard and Hall of Fame.</p>
     </div>
